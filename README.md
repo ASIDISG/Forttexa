@@ -465,6 +465,7 @@ JSON `POST` routes that accept request bodies enforce a shared size limit before
 
 ### Decision / Planning
 - `POST /api/decision` (`operator`)
+- `POST /api/decision/estimate` (`operator`, `signer`, `viewer`): read-only estimate of how an amount uses the per-transaction and daily limits, in exact stroops. Consumes no usage, writes no audit entry, never decides; the console shows it before a decision is recorded (`src/lib/decision/allowance-estimate.ts`).
 - `POST /api/agent/plan` (`operator`, Groq-backed)
 
 ### Audit / Observability
